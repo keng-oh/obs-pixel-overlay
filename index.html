@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>OBS 配信背景</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="stage" data-mode="work">
+      <!-- 街のドット絵。480×270 で描き、4倍に拡大する（scene.js） -->
+      <canvas id="scene" width="480" height="270"></canvas>
+
+      <!-- メイン枠：1600×900、位置(16, 16)の外側に線だけを引く -->
+      <div id="frame"><i></i><i></i><i></i><i></i></div>
+
+      <!-- 右側：上に時計、下にチャット。チャットの高さは中身で変わる -->
+      <section id="clock" class="pane">
+        <svg id="clock-digits" class="cells" viewBox="0 0 357 105" width="204" height="60">
+          <path></path>
+        </svg>
+        <div class="row"><span id="date"></span><span id="weekday"></span></div>
+        <div id="weather" class="row" hidden>
+          <canvas id="weather-icon" width="9" height="8"></canvas><span id="place"></span><span id="temp"></span>
+        </div>
+        <div id="elapsed" class="row">
+          <i></i><span id="elapsed-label"></span><span id="elapsed-time"></span>
+        </div>
+      </section>
+
+      <div id="right">
+        <section id="side" class="pane">
+          <h2><span id="side-title"></span></h2>
+          <div id="side-body">
+            <div id="chat"></div>
+            <div id="idle">
+              <p id="idle-text"></p>
+              <ul id="todo"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 下側 -->
+      <section id="now" class="pane">
+        <h2><span>今やっていること</span></h2>
+        <div id="now-text"></div>
+      </section>
+
+      <section id="notice" class="pane">
+        <h2><span>お知らせ</span></h2>
+        <div id="notice-text"></div>
+      </section>
+
+      <!-- 最下行：中央は OBS のシーン一覧 -->
+      <footer id="status">
+        <div id="tabs"></div>
+        <span id="channel"></span>
+      </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="vendor/js-yaml.min.js"></script>
+    <script>
+      // 動かないときに、理由を画面に出す
+      const problem =
+        location.protocol === 'file:'
+          ? 'このファイルは直接開けません。見るには README の「確認のしかた」を参照'
+          : !window.OVERLAY_CONFIG
+            ? 'config.js を読み込めません。なければ config.example.js をコピーして作り、あればカンマや引用符の抜けを確認してください'
+            : '';
+      if (problem) {
+        const p = document.createElement('p');
+        p.id = 'fatal';
+        p.textContent = problem;
+        document.getElementById('stage').append(p);
+      }
+    </script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
