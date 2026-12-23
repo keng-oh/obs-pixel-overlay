@@ -1,4 +1,4 @@
-# obs-settings
+# obs-pixel-overlay
 
 OBSのブラウザソースで使う、ドット絵の東京の街の配信背景。1920×1080固定、日本語表示。
 
