@@ -2,6 +2,7 @@
 import { $, C, log, setText } from './util.js';
 import { connectForever } from './socket.js';
 import { addComment, removeComments } from './side.js';
+import { startStreamInfo } from './stream-info.js';
 
 const TAG_ESCAPES = { ':': ';', s: ' ', '\\': '\\', r: '\r', n: '\n' };
 function parseIrc(line) {
@@ -75,6 +76,7 @@ export function connectTwitch() {
     console.warn('[overlay] twitch.channel が正しくありません:', channel);
     return;
   }
+  if (C.twitch.showInfo !== false) startStreamInfo(channel);
   connectForever({
     label: 'twitch',
     url: 'wss://irc-ws.chat.twitch.tv:443',

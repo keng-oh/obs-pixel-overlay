@@ -45,9 +45,10 @@ window.OVERLAY_CONFIG = {
     fps: 12, // 背景のコマ数。1〜30。低いほど軽く、ドット絵らしく動く
   },
 
-  // ── Twitchチャット（匿名・読み取り専用）─────────────
+  // ── Twitch（匿名・読み取り専用）─────────────────
   twitch: {
     channel: '', // 例: twitch.tv/abc なら "abc"。空なら接続しない
+    showInfo: true, // 最下行に配信のカテゴリーとタイトルを出す。取得のため、チャンネル名を decapi.me に送る
     hideAfterSec: 120, // 最後のコメントからこの秒数で欄を隠す
     maxLength: 120, // これより長いコメントは省略する
     ignoreCommands: true, // "!" で始まるコメントを出さない
