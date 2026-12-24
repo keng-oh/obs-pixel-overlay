@@ -2,7 +2,7 @@
 import { log } from './util.js';
 import { emit } from './state.js';
 
-const MODE_NAMES = { ゲーム: 'game', 作業: 'work', 休憩: 'break' };
+const MODE_NAMES = { ゲーム: 'game', 作業: 'work', 休憩: 'break', 待機: 'standby' };
 const PHASE_NAMES = { morning: '朝', noon: '昼', evening: '夕方', night: '夜' };
 
 export let content = parseContent('');

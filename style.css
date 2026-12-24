@@ -21,6 +21,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0d123
 #stage[data-mode="game"]  { --accent: #ff9dbb; }
 #stage[data-mode="work"]  { --accent: #7fd6ee; }
 #stage[data-mode="break"] { --accent: #ffcb8c; }
+#stage[data-mode="standby"] { --accent: #a4ec86; }
 #stage > * { position: absolute; }
 #scene { left: 0; top: 0; width: 1920px; height: 1080px; image-rendering: pixelated; }
 
@@ -86,11 +87,14 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0d123
 #notice-text { position: absolute; left: 14px; top: 36px; width: 1088px; height: 48px; overflow: hidden; overflow-wrap: anywhere; word-break: auto-phrase; transition: opacity .6s; }
 #notice-text.out { opacity: 0; }
 
-/* ── 休憩中は街をよく見せる。下の枠・四隅の線・空のチャット欄を消す ── */
+/* ── 休憩中と待機中は背景をよく見せる。下の枠と四隅の線を消す（休憩中は空のチャット欄も） ── */
 [data-mode="break"] #frame,
 [data-mode="break"] #now,
 [data-mode="break"] #notice,
-[data-mode="break"] #side:not(.has-chat) { opacity: 0; }
+[data-mode="break"] #side:not(.has-chat),
+[data-mode="standby"] #frame,
+[data-mode="standby"] #now,
+[data-mode="standby"] #notice { opacity: 0; }
 
 /* ── 最下行 ── */
 #status { left: 0; top: 1036px; width: 1920px; height: 44px; padding: 0 12px 0 0; display: flex; align-items: center; gap: 28px; background: #0b0c22; box-shadow: 0 -4px #1c1d45; font-size: 24px; line-height: 32px; white-space: nowrap; }

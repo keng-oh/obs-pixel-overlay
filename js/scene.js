@@ -1,3 +1,5 @@
+import { createTrain } from './train.js';
+
 // 背景の街をドット絵で描く。state() で、時間帯・天気・月などの今の値を受け取る
 export function createScene({ canvas, fps, count, state }) {
 const W = canvas.width, H = canvas.height;
@@ -426,7 +428,8 @@ function paintLife(look, t) {
   }
 }
 
-function paintScene({ look, sky, town, snowTown, clouds, overcast }, t, s) {
+const train = createTrain({ g, W, H, layer, seeded, LIGHTS, drawRoof, drawTowers });
+function paintSky({ look, sky, clouds, overcast }, t, s) {
   g.drawImage(sky, 0, 0);
   if (look.stars) {
     for (const p of stars) {
@@ -465,6 +468,11 @@ function paintScene({ look, sky, town, snowTown, clouds, overcast }, t, s) {
   });
   if (air.flash > .55) { g.globalAlpha = 1; g.fillStyle = "#f2f0ff"; for (const [x, y] of bolt) g.fillRect(x, y, 1, 3); }
   g.globalAlpha = 1;
+}
+function paintScene(scene, t, s) {
+  const { look, town, snowTown } = scene;
+  paintSky(scene, t, s);
+  if (s.ride) { train.paintOutside(look === LOOKS[phase] ? phase : from, look, air.cover, t); return; }
   const put = (side) => {
     g.drawImage(town[side], 0, 0);
     if (air.cover) { g.globalAlpha = air.cover; g.drawImage(snowTown[side], 0, 0); g.globalAlpha = 1; }
@@ -495,6 +503,8 @@ function paintScene({ look, sky, town, snowTown, clouds, overcast }, t, s) {
 
 const step = 1000 / fps;
 let last = -Infinity;
+let ride = null, rideAt = -Infinity; // 街と車内の切り替え。直前の絵を残して溶かす
+const before = layer(W, H);
 const frame = (now) => {
   requestAnimationFrame(frame);
   if (now - last < step - 1) return;
@@ -502,6 +512,10 @@ const frame = (now) => {
   last = now;
   updateAir(t, dt, s.weather);
   if (s.phase !== phase) { from = phase; phase = s.phase; fadeAt = t; }
+  if (s.ride !== ride) {
+    if (ride !== null) { before.getContext("2d").drawImage(canvas, 0, 0); rideAt = t; }
+    ride = s.ride;
+  }
   g.globalAlpha = 1;
   const k = (t - fadeAt) / 8;
   if (from && k < 1) { // 時間帯の変わり目は8秒かけて溶かす
@@ -512,11 +526,19 @@ const frame = (now) => {
     g.globalAlpha = k; g.drawImage(frame.buffer, 0, 0); g.globalAlpha = 1;
   } else paintScene(art(phase), t, s);
   paintAir(LOOKS[phase], t);
+  if (ride) {
+    if (from && k < 1) train.paintCabin(from, LOOKS[from], air, t);
+    g.globalAlpha = from ? Math.min(1, k) : 1;
+    train.paintCabin(phase, LOOKS[phase], air, t);
+    g.globalAlpha = 1;
+  }
   for (const p of dots) {
     p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt;
     if (p.age > p.life) { p.age = 0; place(p); }
     g.globalAlpha = Math.sin(p.age / p.life * Math.PI) * .6; g.fillStyle = "#ffe9bd"; g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
   }
+  const mix = 1 - (t - rideAt) / .8;
+  if (mix > 0) { g.globalAlpha = mix; g.drawImage(before, 0, 0); }
   g.globalAlpha = 1;
 };
 requestAnimationFrame(frame);

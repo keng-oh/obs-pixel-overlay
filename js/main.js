@@ -39,6 +39,7 @@ createScene({
   count: within(C.particles.count, 0, 300),
   state: () => ({
     phase: state.phase,
+    ride: state.mode === 'standby', // 待機中は電車の中
     disc: discAt(new Date()),
     accent: ACCENTS[state.mode],
     weather: currentWeather(),

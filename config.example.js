@@ -7,7 +7,7 @@ window.OVERLAY_CONFIG = {
   debug: false,
 
   // ── モード ────────────────────────────────
-  // 開いた直後のモード。"game" / "work" / "break"。そのあとはOBSのシーンに合わせて変わる
+  // 開いた直後のモード。"game" / "work" / "break" / "standby"。そのあとはOBSのシーンに合わせて変わる
   defaultMode: 'game',
 
   // ── 時間帯 ────────────────────────────────

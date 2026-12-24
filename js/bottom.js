@@ -4,7 +4,7 @@ import { state, on } from './state.js';
 import { content } from './content.js';
 
 function showNow() {
-  if (state.mode === 'break') return; // 休憩中は枠ごと隠れる
+  if (state.mode === 'break' || state.mode === 'standby') return; // 枠ごと隠れる
   setText($('now-text'), content[state.mode][0] || '');
 }
 
