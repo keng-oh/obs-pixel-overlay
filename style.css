@@ -104,9 +104,13 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0d123
 .tab:first-child { padding-left: 20px; clip-path: polygon(calc(100% - 20px) 0px, calc(100% - 20px) 4px, calc(100% - 16px) 4px, calc(100% - 16px) 8px, calc(100% - 12px) 8px, calc(100% - 12px) 12px, calc(100% - 8px) 12px, calc(100% - 8px) 16px, calc(100% - 4px) 16px, calc(100% - 4px) 20px, 100% 20px, 100% 24px, calc(100% - 4px) 24px, calc(100% - 4px) 28px, calc(100% - 8px) 28px, calc(100% - 8px) 32px, calc(100% - 12px) 32px, calc(100% - 12px) 36px, calc(100% - 16px) 36px, calc(100% - 16px) 40px, calc(100% - 20px) 40px, calc(100% - 20px) 44px, 0 44px, 0 0); }
 .tab:last-child { margin-right: 0; }
 .tab.on { background: var(--accent); color: var(--dark); }
-#stream { flex: 1; min-width: 0; display: flex; align-items: center; gap: 20px; }
+#stream { flex: 1; min-width: 0; display: flex; align-items: center; gap: 20px; transition: opacity .6s; }
+#stream.out { opacity: 0; }
 #stream span { overflow: hidden; text-overflow: ellipsis; }
-#stream span:empty { display: none; }
+#stream span:empty,
+#stream.credit [id^="stream-"],
+#stream:not(.credit) [id^="credit-"] { display: none; }
+#credit-kind { flex: none; color: var(--soft); }
 #stream-game { flex: none; max-width: 45%; color: var(--accent); transition: color 1.5s; }
 #stream-game::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 12px; vertical-align: 2px; background: currentColor; }
 #stream-title { min-width: 0; }

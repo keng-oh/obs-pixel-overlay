@@ -11,6 +11,7 @@ import { hideOldComments, startSide } from './side.js';
 import { startBottom } from './bottom.js';
 import { loadContent } from './content.js';
 import { connectTwitch } from './twitch.js';
+import { startCredits } from './credits.js';
 import { createScene } from './scene.js';
 import { moonForce, startDebug } from './debug.js';
 
@@ -47,4 +48,5 @@ createScene({
   }),
 });
 connectTwitch();
+startCredits();
 startDebug();

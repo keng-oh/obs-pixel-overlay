@@ -55,4 +55,9 @@ window.OVERLAY_CONFIG = {
     ignoreCommands: true, // "!" で始まるコメントを出さない
     ignoreUsers: ['nightbot', 'streamelements', 'streamlabs', 'moobot'],
   },
+
+  // ── クレジット ────────────────────────────
+  credits: {
+    intervalMin: 5, // 使っているサービスや素材の名前を、最下行に出す間隔（分）。0 で出さない
+  },
 };

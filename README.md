@@ -68,6 +68,10 @@ python3 -m http.server --bind 127.0.0.1
 
 個人が運営する公開サービスの [DecAPI](https://docs.decapi.me/twitch) から、10分ごとに取得している。間隔は `config.js` の `twitch` の `infoIntervalMin` で変えられる。登録やAPIキーは不要。チャンネル名が DecAPI に送られるので、使わないときは `config.js` の `twitch` の `showInfo` を `false` にする。
 
+## クレジットの表示
+
+使っているサービスや素材(Open-Meteo・DecAPI・LINE Seed JP・js-yaml)の名前を、5分おきに最下行へ1つずつ出す。間隔は `config.js` の `credits` の `intervalMin` で変えられ、`0` で出なくなる。
+
 ## 今度やる
 
 - AI連携([メモ](TODO.md))
