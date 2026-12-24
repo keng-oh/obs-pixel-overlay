@@ -66,7 +66,7 @@ python3 -m http.server --bind 127.0.0.1
 
 ## 配信のカテゴリーとタイトル
 
-個人が運営する公開サービスの [DecAPI](https://docs.decapi.me/twitch) から、1分ごとに取得している。登録やAPIキーは不要。チャンネル名が DecAPI に送られるので、使わないときは `config.js` の `twitch` の `showInfo` を `false` にする。
+個人が運営する公開サービスの [DecAPI](https://docs.decapi.me/twitch) から、10分ごとに取得している。間隔は `config.js` の `twitch` の `infoIntervalMin` で変えられる。登録やAPIキーは不要。チャンネル名が DecAPI に送られるので、使わないときは `config.js` の `twitch` の `showInfo` を `false` にする。
 
 ## 今度やる
 

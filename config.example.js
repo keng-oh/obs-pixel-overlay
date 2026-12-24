@@ -49,6 +49,7 @@ window.OVERLAY_CONFIG = {
   twitch: {
     channel: '', // 例: twitch.tv/abc なら "abc"。空なら接続しない
     showInfo: true, // 最下行に配信のカテゴリーとタイトルを出す。取得のため、チャンネル名を decapi.me に送る
+    infoIntervalMin: 10, // カテゴリーとタイトルを取り直す間隔（分）。1以上
     hideAfterSec: 120, // 最後のコメントからこの秒数で欄を隠す
     maxLength: 120, // これより長いコメントは省略する
     ignoreCommands: true, // "!" で始まるコメントを出さない

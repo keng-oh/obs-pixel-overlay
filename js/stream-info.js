@@ -1,7 +1,8 @@
 // 最下行の配信タイトルとカテゴリー。ログイン不要の公開サービス DecAPI から取得する
-import { $, log, setText } from './util.js';
+import { $, C, log, setText } from './util.js';
 
-const INTERVAL_MS = 60000;
+// 取得の間隔（分）。config.js に無いときは10分、短くしても1分まで
+const minutes = Math.max(1, Number(C.twitch.infoIntervalMin) || 10);
 
 async function ask(kind, channel) {
   const res = await fetch(`https://decapi.me/twitch/${kind}/${channel}`, {
@@ -28,5 +29,5 @@ async function update(channel) {
 }
 export function startStreamInfo(channel) {
   update(channel);
-  setInterval(update, INTERVAL_MS, channel);
+  setInterval(update, minutes * 60000, channel);
 }
