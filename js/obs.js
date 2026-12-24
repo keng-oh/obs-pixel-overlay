@@ -21,7 +21,10 @@ function fetchScenes() {
 }
 
 export function startObs() {
-  if (!obs) return;
+  if (!obs) {
+    document.documentElement.style.background = '#3a3d55'; // OBS外では、透明の部分に仮の色を敷く
+    return;
+  }
   window.addEventListener('obsStreamingStarted', startStream);
   window.addEventListener('obsStreamingStopped', stopStream);
   window.addEventListener('obsSceneChanged', (e) => applyScene(e.detail));

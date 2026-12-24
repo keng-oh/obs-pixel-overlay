@@ -10,7 +10,7 @@
   --font: "LINE Seed JP", "BIZ UDPGothic", "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0d1233; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; } /* ゲーム中は、後ろに置いた映像を透かす */
 [hidden] { display: none !important; }
 
 /* 大きさはなるべく4の倍数にする（背景のドット1つ＝4px） */
@@ -23,15 +23,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0d123
 #stage[data-mode="break"] { --accent: #ffcb8c; }
 #stage[data-mode="standby"] { --accent: #a4ec86; }
 #stage > * { position: absolute; }
-#scene { left: 0; top: 0; width: 1920px; height: 1080px; image-rendering: pixelated; }
-
-/* ── メイン枠（線はすべて 1600×900、位置(16, 16)の外側）── */
-#frame { left: 12px; top: 12px; width: 1608px; height: 908px; color: rgba(17, 18, 46, .75); box-shadow: 0 -4px, 0 4px, -4px 0, 4px 0; transition: opacity .8s; }
-#frame i { position: absolute; width: 48px; height: 48px; border: 0 solid var(--accent); transition: border-color 1.5s; }
-#frame i:nth-child(1) { left: -4px; top: -4px; border-width: 4px 0 0 4px; }
-#frame i:nth-child(2) { right: -4px; top: -4px; border-width: 4px 4px 0 0; }
-#frame i:nth-child(3) { left: -4px; bottom: -4px; border-width: 0 0 4px 4px; }
-#frame i:nth-child(4) { right: -4px; bottom: -4px; border-width: 0 4px 4px 0; }
+#scene { left: 0; top: 0; width: 1920px; height: 1080px; image-rendering: pixelated; clip-path: inset(0); transition: clip-path .8s; }
 
 /* ── ペイン。4方向の影で、角が1ドット欠けた枠線にする ── */
 .pane { background: var(--pane); box-shadow: 0 -4px var(--line), 0 4px var(--line), -4px 0 var(--line), 4px 0 var(--line); }
@@ -87,14 +79,14 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0d123
 #notice-text { position: absolute; left: 14px; top: 36px; width: 1088px; height: 48px; overflow: hidden; overflow-wrap: anywhere; word-break: auto-phrase; transition: opacity .6s; }
 #notice-text.out { opacity: 0; }
 
-/* ── 休憩中と待機中は背景をよく見せる。下の枠と四隅の線を消す（休憩中は空のチャット欄も） ── */
-[data-mode="break"] #frame,
-[data-mode="break"] #now,
-[data-mode="break"] #notice,
-[data-mode="break"] #side:not(.has-chat),
-[data-mode="standby"] #frame,
-[data-mode="standby"] #now,
-[data-mode="standby"] #notice { opacity: 0; }
+/* ── 下の枠は作業中だけ出す。ゲーム中と休憩中は、空のチャット欄も消す ── */
+#stage:not([data-mode="work"]) :is(#now, #notice),
+#stage:is([data-mode="game"], [data-mode="break"]) #side:not(.has-chat) { opacity: 0; }
+
+/* ── ゲーム中は、左上の 1840×1035 を透明に抜いて映像を見せ、時計とチャットを重ねる ── */
+[data-mode="game"] #scene { clip-path: inset(0 0 0 1840px); }
+[data-mode="game"] .pane { background: rgba(13, 14, 40, .72); }
+[data-mode="game"] :is(#clock, #right) { left: 1552px; }
 
 /* ── 最下行 ── */
 #status { left: 0; top: 1036px; width: 1920px; height: 44px; padding: 0 12px 0 0; display: flex; align-items: center; gap: 28px; background: #0b0c22; box-shadow: 0 -4px #1c1d45; font-size: 24px; line-height: 32px; white-space: nowrap; }

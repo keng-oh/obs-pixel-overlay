@@ -27,11 +27,8 @@ function parseContent(source) {
     else console.warn('[overlay] content.yml のシーンの種類が不明:', name, kind);
   }
   const now = data['今やっていること'];
-  const nowFor = (name) =>
-    list(now && typeof now === 'object' ? now[name] : now); // モードで分けずに1つだけ書いてもよい
   return {
-    game: nowFor('ゲーム'),
-    work: nowFor('作業'),
+    work: list(now && !Array.isArray(now) && typeof now === 'object' ? now['作業'] : now), // 「作業:」を付けずに書いてもよい
     todo: list(data['作業リスト']),
     notices: list(data['お知らせ']),
     idleTitle: text(idle['見出し']),
